@@ -350,46 +350,114 @@ $(function(){
         //////////////////////////////////////////////////////////////////////////////////
         /* VER #CONTROLES CREADOS */
         //////////////////////////////////////////////////////////////////////////////////
+//////////////////////////////////////////////////////////////////////////////////
+        /* FUNCIONALIDAD DEL BOTÓN GUARDAR */
+        //////////////////////////////////////////////////////////////////////////////////
         $('#goGuardarAAG').on('click', function(){
-            // Asignamos valor a la variable acción
             codigo_annlectivo = $("#lstAnnLectivoAAG").val();
             codigo_modalidad = $("#lstModalidadAAG").val();
             codigo_grado_se = $("#lstGradoAAG").val();
             codigo_asignatura = $("#lstAAG").val();
             accion = 'GuardarAAG';
-            // DESACTIVAR MENSAJE
+            
+            // DESACTIVAR MENSAJE DE ALERTA PREVIO
             $("#AlertAAG").css("display", "none");
-            //
-            //  CONDICONAR EL SELECT ...
-            //
-            if(codigo_annlectivo == "00"){
+            
+            // VALIDACIONES DE SELECTS PRINCIPALES
+            if(codigo_annlectivo == "00" || codigo_annlectivo == ""){
                 $("#AlertAAG").css("display", "block");
                 $("#TextoAlertAAG").text("Debe Seleccionar Año Lectivo.");
                 return;
             }
-            if(codigo_modalidad == "00"){
+            if(codigo_modalidad == "00" || codigo_modalidad == ""){
                 $("#AlertAAG").css("display", "block");
                 $("#TextoAlertAAG").text("Debe Seleccionar la Modalidad.");
                 return;
             }
-            if(codigo_grado_se == "00"){
+            if(codigo_grado_se == "00" || codigo_grado_se == ""){
                 $("#AlertAAG").css("display", "block");
                 $("#TextoAlertAAG").text("Debe Seleccionar un Grado.");
                 return;
             }
-            if($('#TodasLasAsignaturas').is(":checked")) {
-
-
-            }else{
-/*                if(codigo_asignatura == "00"){
+            
+            // Validar asignatura individual si el checkbox NO está marcado
+            if(!$('#TodasLasAsignaturas').is(":checked")) {
+                if(codigo_asignatura == "00" || codigo_asignatura == ""){
                     $("#AlertAAG").css("display", "block");
                     $("#TextoAlertAAG").text("Debe Seleccionar una Asignatura.");
                     return;
-                }*/
+                }
             }
 
-            // enviar form
-                $('#FormAAG').submit();
+            // Enviar formulario mediante validación
+            $('#FormAAG').submit();
+        });
+
+        // PARA GUARDAR O ACTUALIZAR (FORMULARIO AAG)
+        $('#FormAAG').validate({
+            ignore:"",
+            rules:{
+                lstAnnLectivoAAG: {required: true},
+            },
+            errorElement: "em",
+            errorPlacement: function ( error, element ) {
+                error.addClass( "invalid-feedback" );
+                if ( element.prop( "type" ) === "checkbox" ) {
+                    error.insertAfter( element.next( "label" ) );
+                } else {
+                    error.insertAfter( element );
+                }
+            },
+            highlight: function ( element, errorClass, validClass ) {
+                $( element ).addClass( "is-invalid" ).removeClass( "is-valid" );
+            },
+            unhighlight: function (element, errorClass, validClass) {
+                $( element ).addClass( "is-valid" ).removeClass( "is-invalid" );
+            },
+            invalidHandler: function() {
+                setTimeout(function() {
+                    toastr["error"]("Falta Información en el Formulario.", "Sistema");
+                });            
+            },
+            submitHandler: function(){	
+                var str = $('#FormAAG').serialize();
+                
+                // Determinar el valor del checkbox ANTES de enviarlo en el AJAX
+                var valTodasAsignaturas = $('#TodasLasAsignaturas').is(":checked") ? 'yes' : 'no';
+
+                // Inicio del Ajax para guardar o actualizar
+                $.ajax({
+                    cache: false,
+                    type: "POST",
+                    dataType: "json",
+                    url: "php_libs/soporte/Mantenimiento/Organizacion Asignacion/phpAjaxOrganizacionAsignacion.php",
+                    data: str + "&accion=" + accion + "&id=" + Math.random() + "&codigo_annlectivo=" + codigo_annlectivo + "&codigo_modalidad=" + codigo_modalidad + "&TodasLasAsignaturas=" + valTodasAsignaturas,
+                    success: function(response){
+                        if(response.respuesta == false){
+                            toastr["error"](response.mensaje, "Sistema");
+                        }
+                        else{
+                            toastr["success"](response.mensaje, "Sistema");
+                            
+                            // Recargar y actualizar la tabla automáticamente
+                            $('#accion_aag').val('BuscarAAG');
+                            accion = 'BuscarAAG';
+                            
+                            $.post("php_libs/soporte/Mantenimiento/Organizacion Asignacion/phpAjaxOrganizacionAsignacion.php", 
+                                {accion: accion, codigo_annlectivo: codigo_annlectivo, codigo_modalidad: codigo_modalidad, codigo_grado_se: codigo_grado_se},
+                                function(response) {
+                                    if (response.respuesta === true) {
+                                        toastr["info"]('Registros Encontrados', "Sistema");
+                                    } else {
+                                        toastr["warning"]('Registros No Encontrados', "Sistema");
+                                    }
+                                    $('#listaContenidoAAG').empty().append(response.contenido);
+                                    $("#AlertAAG").css("display", "none");
+                                }, "json");
+                        }               
+                    },
+                });
+            },
         });
         //////////////////////////////////////////////////////////////////////////////////
         /* ACTUALIZAR DATOS DE LA ASIGNATURA #CONTROLES CREADOS */

@@ -179,311 +179,360 @@
                   <!-- ========================================== -->
                   <!-- 2. TAB: NIVEL / MODALIDAD                  -->
                   <!-- ========================================== -->
-                  <div class="tab-pane fade" id="pills-modalidad" role="tabpanel" aria-labelledby="pills-modalidad-tab">
-
-                    <!-- Barra de Herramientas -->
-                    <div class="d-flex align-items-center justify-content-between p-2 bg-light border rounded mb-3">
-                      <div class="d-flex gap-2">
-                        <button type="button" id="goBuscarModalidad" class="btn btn-info text-white btn-sm" data-bs-toggle="tooltip" title="Buscar">
-                          <i class="fas fa-search me-1"></i> Buscar
-                        </button>
-                        <button type="button" id="goGuardarModalidad" class="btn btn-primary btn-sm" data-bs-toggle="tooltip" title="Guardar">
-                          <i class="fas fa-save me-1"></i> Guardar
-                        </button>
-                      </div>
-                      <div class="alert alert-danger py-1 px-3 m-0 d-none" role="alert" id="AlertModalidad">
-                        <span id="TextoAlertModalidad">...</span>
-                      </div>
-                    </div>
-
-                    <!-- Formulario Modalidad -->
-                    <form id="FormModalidad" name="FormModalidad" class="mb-3">
-                      <div class="row g-3">
-                        <div class="col-md-4">
-                          <label for="lstAnnLectivoModalidad" class="form-label fw-semibold">Año Lectivo</label>
-                          <select class="form-select" id="lstAnnLectivoModalidad" name="lstAnnLectivoModalidad"></select>
-                        </div>
-                        <div class="col-md-4">
-                          <label for="lstModalidadModalidad" class="form-label fw-semibold">Nivel</label>
-                          <select class="form-select" id="lstModalidadModalidad" name="lstModalidadModalidad"></select>
-                        </div>
-                        <div class="col-md-4">
-                          <label for="lstModalidadServicioEducativo" class="form-label fw-semibold">Servicio Educativo</label>
-                          <select class="form-select" id="lstModalidadServicioEducativo" name="lstModalidadServicioEducativo"></select>
-                        </div>
-                      </div>
-                    </form>
-
-                    <!-- Tabla Modalidad -->
-                    <div class="card border-0 shadow-sm">
-                      <div class="card-header bg-info text-white py-1 fs-6 fw-semibold">
-                        Asignación Modalidad (Niveles) según Año Lectivo
-                      </div>
-                      <div class="table-responsive">
-                        <table id="listadoContenidoModalidad" class="table table-striped table-hover align-middle mb-0">
-                          <thead class="table-dark">
-                            <tr>
-                              <th style="width: 70px;" class="text-center">
-                                <input type="checkbox" class="form-check-input" name="checkBoxAllModalidad" id="checkBoxAllModalidad" data-bs-toggle="tooltip" title="Marcar/Desmarcar Todo">
-                                <button type="button" id="goEliminarModalidad" class="btn btn-sm btn-link text-danger p-0 ms-1" data-bs-toggle="tooltip" title="Eliminar Seleccionados">
-                                  <i class="fas fa-trash-alt"></i>
-                                </button>
-                              </th>
-                              <th>#</th>
-                              <th>ID</th>
-                              <th>Código</th>
-                              <th>Descripción</th>
-                              <th>Servicio Educativo</th>
-                              <th style="width: 120px;">
-                                <button type="button" id="goActualizarOrden" class="btn btn-info btn-sm text-white w-100" data-bs-toggle="tooltip" title="Actualizar Orden">
-                                  <i class="fas fa-save me-1"></i> Orden
-                                </button>
-                              </th>
-                              <th>Acciones</th>
-                            </tr>
-                          </thead>
-                          <tbody id="listaContenidoModalidad"></tbody>
-                        </table>
-                      </div>
-                    </div>
-                  </div>
-
-                  <!-- ========================================== -->
-                  <!-- 3. TAB: GRADO / SECCIÓN / TURNO            -->
-                  <!-- ========================================== -->
-                  <div class="tab-pane fade" id="pills-grados-secciones" role="tabpanel" aria-labelledby="pills-grados-secciones-tab">
-                    
-                    <!-- Barra de Herramientas -->
-                    <div class="d-flex align-items-center justify-content-between p-2 bg-light border rounded mb-3">
-                      <div class="d-flex gap-2">
-                        <button type="button" id="goBuscarSeGST" class="btn btn-info text-white btn-sm" data-bs-toggle="tooltip" title="Buscar">
-                          <i class="fas fa-search me-1"></i> Buscar
-                        </button>
-                        <button type="button" id="goGuardarSeGST" class="btn btn-primary btn-sm" data-bs-toggle="tooltip" title="Guardar">
-                          <i class="fas fa-save me-1"></i> Guardar
-                        </button>
-                      </div>
-                      <div class="alert alert-danger py-1 px-3 m-0 d-none" role="alert" id="AlertSeGST">
-                        <span id="TextoAlertSeGST">...</span>
-                      </div>
-                    </div>
-
-                    <!-- Formulario GST -->
-                    <form id="FormSeGST" name="FormSeGST" class="mb-3">
-                      <div class="row g-3">
-                        <div class="col-md-4">
-                          <label for="lstAnnLectivoSeGST" class="form-label fw-semibold">Año Lectivo</label>
-                          <select class="form-select" id="lstAnnLectivoSeGST" name="lstAnnLectivoSeGST"></select>
-                        </div>
-                        <div class="col-md-4">
-                          <label for="lstModalidadSeGST" class="form-label fw-semibold">Nivel</label>
-                          <select class="form-select" id="lstModalidadSeGST" name="lstModalidadSeGST" aria-label="lstModalidadSeGST"></select>
-                        </div>
-                        <div class="col-md-4">
-                          <label for="lstSeGST" class="form-label fw-semibold">Servicio Educativo</label>
-                          <select class="form-select" id="lstSeGST" name="lstSeGST" aria-label="lstSeGST"></select>
-                        </div>
-                        <div class="col-md-4">
-                          <label for="lstGradoSeGST" class="form-label fw-semibold">Grado</label>
-                          <select class="form-select" id="lstGradoSeGST" name="lstGradoSeGST"></select>
-                        </div>
-                        <div class="col-md-4">
-                          <label for="lstSeccionSeGST" class="form-label fw-semibold">Sección</label>
-                          <select class="form-select" id="lstSeccionSeGST" name="lstSeccionSeGST" aria-label="lstSeccionSeGST"></select>
-                        </div>
-                        <div class="col-md-4">
-                          <label for="lstTurnoSeGST" class="form-label fw-semibold">Turno</label>
-                          <select class="form-select" id="lstTurnoSeGST" name="lstTurnoSeGST" aria-label="lstTurnoSeGST"></select>
-                        </div>
-                      </div>
-                    </form>
-
-                    <!-- Tabla GST -->
-                    <div class="card border-0 shadow-sm">
-                      <div class="card-header bg-info text-white py-1 fs-6 fw-semibold">
-                        Asignación Servicio Educativo (Grado-Sección-Turno) según Año Lectivo
-                      </div>
-                      <div class="table-responsive">
-                        <table id="listadoContenidoSeGST" class="table table-striped table-hover align-middle mb-0">
-                          <thead class="table-dark">
-                            <tr>
-                              <th style="width: 70px;" class="text-center">
-                                <input type="checkbox" class="form-check-input" name="checkBoxAllSeGST" id="checkBoxAllSeGST" data-bs-toggle="tooltip" title="Marcar/Desmarcar Todo">
-                                <button type="button" id="goEliminarSeGST" class="btn btn-sm btn-link text-danger p-0 ms-1" data-bs-toggle="tooltip" title="Eliminar Seleccionados">
-                                  <i class="fas fa-trash-alt"></i>
-                                </button>
-                              </th>
-                              <th>#</th>
-                              <th>ID</th>
-                              <th>Modalidad</th>
-                              <th>Servicio Educativo</th>
-                              <th>Grado</th>
-                              <th>Sección</th>
-                              <th>Turno</th>
-                              <th>Acciones</th>
-                            </tr>
-                          </thead>
-                          <tbody id="listaContenidoSeGST"></tbody>
-                        </table>
-                      </div>
-                    </div>
-                  </div>
-
-                  <!-- ========================================== -->
-                  <!-- 4. TAB: DOCENTES Y NIVELES                 -->
-                  <!-- ========================================== -->
-                  <div class="tab-pane fade" id="pills-docentes-niveles" role="tabpanel" aria-labelledby="pills-docentes-niveles-tab">
-                    
-                    <!-- Barra de Herramientas -->
-                    <div class="d-flex align-items-center justify-content-between p-2 bg-light border rounded mb-3">
-                      <div class="d-flex gap-2">
-                        <button type="button" id="goBuscarDN" class="btn btn-info text-white btn-sm" data-bs-toggle="tooltip" title="Buscar">
-                          <i class="fas fa-search me-1"></i> Buscar
-                        </button>
-                        <button type="button" id="goGuardarDN" class="btn btn-primary btn-sm" data-bs-toggle="tooltip" title="Guardar">
-                          <i class="fas fa-save me-1"></i> Guardar
-                        </button>
-                      </div>
-                      <div class="alert alert-danger py-1 px-3 m-0 d-none" role="alert" id="AlertDN">
-                        <span id="TextoAlertDN">...</span>
-                      </div>
-                    </div>
-
-                    <!-- Formulario Docentes/Niveles -->
-                    <form id="FormDN" name="FormDN" class="mb-3">
-                      <div class="row g-3">
-                        <div class="col-md-3">
-                          <label for="lstAnnLectivoDN" class="form-label fw-semibold">Año Lectivo</label>
-                          <select class="form-select" id="lstAnnLectivoDN" name="lstAnnLectivoDN" aria-label="lstAnnlectivoDN"></select>
-                        </div>
-                        <div class="col-md-3">
-                          <label for="lstModalidadDN" class="form-label fw-semibold">Nivel</label>
-                          <select class="form-select" id="lstModalidadDN" name="lstModalidadDN" aria-label="lstModalidadDN"></select>
-                        </div>
-                        <div class="col-md-3">
-                          <label for="lstDocenteNivel" class="form-label fw-semibold">Docente</label>
-                          <select class="form-select" id="lstDocenteNivel" name="lstDocenteNivel" aria-label="lstDocenteNivel"></select>
-                        </div>
-                        <div class="col-md-3">
-                          <label for="lstTurnoDN" class="form-label fw-semibold">Turno</label>
-                          <select class="form-select" id="lstTurnoDN" name="lstTurnoDN" aria-label="lstTurnoDN"></select>
-                        </div>
-                      </div>
-                    </form>
-
-                    <!-- Tabla Docentes/Niveles -->
-                    <div class="card border-0 shadow-sm">
-                      <div class="card-header bg-info text-white py-1 fs-6 fw-semibold">
-                        Asignación Servicio Educativo (Docente / Nivel) según Año Lectivo
-                      </div>
-                      <div class="table-responsive">
-                        <table id="listadoContenidoDN" class="table table-striped table-hover align-middle mb-0">
-                          <thead class="table-dark">
-                            <tr>
-                              <th style="width: 70px;" class="text-center">
-                                <input type="checkbox" class="form-check-input" name="checkBoxAllDN" id="checkBoxAllDN" data-bs-toggle="tooltip" title="Marcar/Desmarcar Todo">
-                                <button type="button" id="goEliminarDN" class="btn btn-sm btn-link text-danger p-0 ms-1" data-bs-toggle="tooltip" title="Eliminar Seleccionados">
-                                  <i class="fas fa-trash-alt"></i>
-                                </button>
-                              </th>
-                              <th>#</th>
-                              <th>ID</th>
-                              <th>Modalidad</th>
-                              <th>Docente</th>
-                              <th>Turno</th>
-                              <th>Acciones</th>
-                            </tr>
-                          </thead>
-                          <tbody id="listaContenidoDN"></tbody>
-                        </table>
-                      </div>
-                    </div>
-                  </div>
-
-                 <!-- ========================================== -->
-<!-- 5. TAB: ASIGNATURAS / NIVELES              -->
-<!-- ========================================== -->
-<div class="tab-pane fade" id="pills-asignaturas-niveles" role="tabpanel" aria-labelledby="pills-asignaturs-niveles-tab">
-  <!-- Botonera y Alertas -->
-  <div class="bg-secondary text-white p-2 mb-2">
-    <button type="button" id="goBuscarAAG" class="btn btn-info" data-toggle="tooltip" title="Buscar">
-      <i class="fal fa-search"></i> Buscar
-    </button>
-    <button type="button" id="goGuardarAAG" class="btn btn-primary" data-toggle="tooltip" title="Guardar Asignatura">
-      <i class="fal fa-save"></i> Guardar
-    </button>
-    <button type="button" id="goActualizarAAG" class="btn btn-warning" data-toggle="tooltip" title="Actualizar Orden y Orden SIGES">
-      <i class="fal fa-sync"></i> Actualizar Orden y SIGES
-    </button>
-    
-    <div class="alert alert-danger p-1 m-1" role="alert" id="AlertAAG" style="display:none;">
-      <span id="TextoAlertAAG">...</span>
+                 <!-- NAV TAB ORGANIZACIONES DE NIVELES SEGUN AÑO LECTIVO *INICIO*[cite: 3] -->
+<div class="tab-pane fade" id="pills-modalidad" role="tabpanel" aria-labelledby="pills-modalidad-tab">
+  
+  <!-- Botonera moderna con iconos -->
+  <div class="card-header bg-light border-bottom-0 py-2">
+    <div class="d-flex justify-content-between align-items-center">
+      <div class="btn-group" role="group">
+        <button type="button" id="goBuscarNivel" aria-label="goBuscarNivel" class="btn btn-info btn-sm shadow-sm px-3" data-toggle="tooltip" data-placement="top" title="Buscar registros">
+          <i class="fal fa-search fa-fw"></i> Buscar
+        </button>
+        <button type="button" id="goGuardarNivel" aria-label="goGuardarNivel" class="btn btn-primary btn-sm shadow-sm px-3 ms-2" data-toggle="tooltip" data-placement="top" title="Guardar nuevo nivel">
+          <i class="fal fa-save fa-fw"></i> Guardar
+        </button>                                 
+      </div>
     </div>
   </div>
 
-  <!-- Formulario de Selección -->
-  <form class="form" id="formVentanaAAG" name="formVentanaAAG">
+  <!-- Formulario con nomenclatura homogenizada NivelNivel -->
+  <form class="form p-3" id="FormNivelNivel" name="FormNivelNivel">
     <div class="row">
-      <div class="col-md-3 col-12">
+      <!-- Año Lectivo -->
+      <div class="col-md-4 col-lg-4 col-12">
         <div class="form-group">
-          <label for="lstAnnLectivoAAG">Año Lectivo</label>
-          <select class="form-control" id="lstAnnLectivoAAG" name="lstAnnLectivoAAG"></select>
+          <label for="lstAnnLectivoNivel" class="fw-bold text-secondary"><i class="fal fa-calendar-alt"></i> Año Lectivo</label>
+          <select class="form-control shadow-sm" id="lstAnnLectivoNivel" name="lstAnnLectivoNivel"></select>
         </div>
       </div>
-      <div class="col-md-3 col-12">
+      <!-- Nivel -->
+      <div class="col-md-4 col-lg-4 col-12">
         <div class="form-group">
-          <label for="lstModalidadAAG">Nivel / Modalidad</label>
-          <select class="form-control" id="lstModalidadAAG" name="lstModalidadAAG"></select>
+          <label for="lstNivelNivel" class="fw-bold text-secondary"><i class="fal fa-layer-group"></i> Nivel</label>
+          <select class="form-control shadow-sm" id="lstNivelNivel" name="lstNivelNivel"></select>
         </div>
       </div>
-      <div class="col-md-3 col-12">
+      <!-- Servicio Educativo -->
+      <div class="col-md-4 col-lg-4 col-12">
         <div class="form-group">
-          <label for="lstGradoAAG">Grado</label>
-          <select class="form-control" id="lstGradoAAG" name="lstGradoAAG"></select>
-        </div>
-      </div>
-      <div class="col-md-3 col-12">
-        <div class="form-group">
-          <label for="lstAAG">Asignatura</label>
-          <select class="form-control" id="lstAAG" name="lstAAG"></select>
-        </div>
-      </div>
-      <div class="col-12 mt-2">
-        <div class="form-check">
-          <input class="form-check-input" type="checkbox" id="TodasLasAsignaturas" name="TodasLasAsignaturas" value="yes">
-          <label class="form-check-label" for="TodasLasAsignaturas">
-            Agregar todas las asignaturas del Plan de Estudio
-          </label>
+          <label for="lstServicioEducativoNivel" class="fw-bold text-secondary"><i class="fal fa-graduation-cap"></i> Servicio Educativo</label>
+          <select class="form-control shadow-sm" id="lstServicioEducativoNivel" name="lstServicioEducativoNivel"></select>
         </div>
       </div>
     </div>
   </form>
 
-  <!-- Tabla de Asignaturas -->
-  <div class="bg-info text-white p-1 mt-3">_Asignación de Asignaturas por Grado y Nivel_</div>
-  <div class="modal-body p-0 mt-2">
-    <table id="listadoContenidoAAG" class="table table-striped table-bordered table-hover table-condensed">
-      <thead class="table-dark">
-        <tr>
-          <th>
-            <input type="checkbox" id="checkBoxAllAAG">
-          </th>
-          <th>#</th>
-          <th>ID</th>
-          <th>Código</th>
-          <th>Área / Dimensión</th>
-          <th>Asignatura</th>
-          <th>Orden</th>
-          <th>Orden SIGES</th>
-          <th>Acciones</th>
-        </tr>
-      </thead>
-      <tbody id="listaContenidoAAG">
-        <!-- Se llena dinámicamente vía AJAX -->
-      </tbody>
-    </table>
-  </div>
-</div>
+  <!-- Tabla con diseño moderno y limpio -->
+  <div class="card-body pt-0">
+    <div class="bg-cyan text-white p-2 rounded mb-3 text-center fw-bold shadow-sm">
+      <i class="fal fa-sitemap"></i> Asignación de Niveles según Año Lectivo
+    </div>
+    <div class="table-responsive">
+      <table id="listadoContenidoModalidad" class="table table-striped table-bordered table-hover table-condensed align-middle">
+        <thead class="table-dark text-center">
+          <tr>
+            <th style="width: 40px;">
+              <input type="checkbox" name="checkBoxAllModalidad" id="checkBoxAllModalidad" data-toggle="tooltip" title="Marcar/Desmarcar Todo">
+            </th>
+            <th style="width: 50px;">#</th>
+            <th style="width: 80px;">id</th>
+            <th>Código</th>
+            <th>Descripción</th>
+            <th>Servicio Educativo</th>
+            <th style="width: 140px;">
+              <button type="button" id="goActualizarOrden" aria-label="goActualizarOrden" class="btn btn-light btn-xs text-dark fw-bold shadow-sm" title="Actualizar Orden">
+                <i class="fal fa-save"></i> Orden
+              </button>
+            </th>
+            <th style="width: 60px;">Acciones</th>
+          </tr>
+        </thead>
+        <tbody id="listaContenidoModalidad"></tbody>                            
+      </table>
+    </div>
+  </div> 
+
+</div> <!-- ***NAV TAB MODALIDAD FIN*** -->
+
+                  <!-- ========================================== -->
+                  <!-- 3. TAB: GRADO / SECCIÓN / TURNO            -->
+                  <!-- ========================================== -->
+                <!-- NAV TAB GRADOS, SECCIÓN Y TURNO *INICIO* -->
+                          <div class="tab-pane fade" id="pills-grados-secciones" role="tabpanel" aria-labelledby="pills-grados-secciones-tab">
+                              
+                              <!-- Botonera moderna con iconos -->
+                              <div class="card-header bg-light border-bottom-0 py-2">
+                                <div class="d-flex justify-content-between align-items-center">
+                                  <div class="btn-group" role="group">
+                                    <button type="button" id="goBuscarSeGST" aria-label="goBuscarSeGST" class="btn btn-info btn-sm shadow-sm px-3" data-toggle="tooltip" data-placement="top" title="Buscar registros">
+                                      <i class="fal fa-search fa-fw"></i> Buscar
+                                    </button>
+                                    <button type="button" id="goGuardarSeGST" aria-label="goGuardarSeGST" class="btn btn-primary btn-sm shadow-sm px-3 ms-2" data-toggle="tooltip" data-placement="top" title="Guardar nueva asignación">
+                                      <i class="fal fa-save fa-fw"></i> Guardar
+                                    </button>                                 
+                                  </div>
+                                </div>
+                              </div>
+
+                              <!-- Formulario de Grado, Sección y Turno -->
+                              <form class="form p-3" id="FormSeGST" name="FormSeGST">
+                                <div class="row">
+                                  <!-- Año Lectivo -->
+                                  <div class="col-md-4 col-lg-4 col-12">
+                                    <div class="form-group">
+                                      <label for="lstAnnLectivoSeGST" class="fw-bold text-secondary"><i class="fal fa-calendar-alt"></i> Año Lectivo</label>
+                                      <select class="form-control shadow-sm" id="lstAnnLectivoSeGST" name="lstAnnLectivoSeGST"></select>
+                                    </div>
+                                  </div>
+                                  <!-- Nivel / Modalidad -->
+                                  <div class="col-md-4 col-lg-4 col-12">
+                                    <div class="form-group">
+                                      <label for="lstModalidadSeGST" class="fw-bold text-secondary"><i class="fal fa-layer-group"></i> Nivel</label>
+                                      <select class="form-control shadow-sm" id="lstModalidadSeGST" name="lstModalidadSeGST" aria-label="lstModalidadSeGST"></select>
+                                    </div>
+                                  </div>
+                                  <!-- Servicio Educativo -->
+                                  <div class="col-md-4 col-lg-4 col-12">
+                                    <div class="form-group">
+                                      <label for="lstSeGST" class="fw-bold text-secondary"><i class="fal fa-graduation-cap"></i> Servicio Educativo</label>
+                                      <select class="form-control shadow-sm" id="lstSeGST" name="lstSeGST" aria-label="lstSeGST"></select>
+                                    </div>
+                                  </div>
+                                  <!-- Grado -->
+                                  <div class="col-md-4 col-lg-4 col-12 mt-2">
+                                    <div class="form-group">
+                                      <label for="lstGradoSeGST" class="fw-bold text-secondary"><i class="fal fa-school"></i> Grado</label>
+                                      <select class="form-control shadow-sm" id="lstGradoSeGST" name="lstGradoSeGST"></select>
+                                    </div>
+                                  </div>
+                                  <!-- Sección -->
+                                  <div class="col-md-4 col-lg-4 col-12 mt-2">
+                                    <div class="form-group">
+                                      <label for="lstSeccionSeGST" class="fw-bold text-secondary"><i class="fal fa-th-large"></i> Sección</label>
+                                      <select class="form-control shadow-sm" id="lstSeccionSeGST" name="lstSeccionSeGST" aria-label="lstSeccionSeGST"></select>
+                                    </div>
+                                  </div>
+                                  <!-- Turno -->
+                                  <div class="col-md-4 col-lg-4 col-12 mt-2">
+                                    <div class="form-group">
+                                      <label for="lstTurnoSeGST" class="fw-bold text-secondary"><i class="fal fa-clock"></i> Turno</label>
+                                      <select class="form-control shadow-sm" id="lstTurnoSeGST" name="lstTurnoSeGST" aria-label="lstTurnoSeGST"></select>
+                                    </div>
+                                  </div>
+                                </div>
+                              </form>
+
+                              <!-- Tabla de resultados -->
+                              <div class="card-body pt-0">
+                                <div class="bg-cyan text-white p-2 rounded mb-3 text-center fw-bold shadow-sm">
+                                  <i class="fal fa-sitemap"></i> Asignación Servicio Educativo (Grado-Sección-Turno) según Año Lectivo
+                                </div>
+                                <div class="table-responsive">
+                                      <table id="listadoContenidoSeGST" class="table table-striped table-bordered table-hover table-condensed align-middle">
+                                        <thead class="table-dark text-center">
+                                          <tr>
+                                            <th style="width: 40px;">
+                                              <input type="checkbox" name="checkBoxAllSeGST" id="checkBoxAllSeGST" data-toggle="tooltip" title="Marcar/Desmarcar Todo">
+                                            </th>
+                                            <th style="width: 50px;">#</th>
+                                            <th style="width: 80px;">id</th>
+                                            <th>Modalidad</th>
+                                            <th>Servicio Educativo</th>
+                                            <th>Grado</th>
+                                            <th>Sección</th>
+                                            <th>Turno</th>
+                                            <th style="width: 80px;">Acciones</th>
+                                          </tr>
+                                        </thead>
+                                          <tbody id="listaContenidoSeGST"></tbody>                            
+                                        <tfoot>
+                                        </tfoot>
+                                    </table>
+                                </div>
+                              </div> 
+                          </div> <!-- NAV TAB grados-secciones FIN* -->
+
+                  <!-- ========================================== -->
+                  <!-- 4. TAB: DOCENTES Y NIVELES                 -->
+                  <!-- ========================================== -->
+                 <!-- NAV TAB DOCENTES Y NIVELES *INICIO* -->
+                          <div class="tab-pane fade" id="pills-docentes-niveles" role="tabpanel" aria-labelledby="pills-docentes-niveles-tab">
+                              
+                              <!-- Botonera moderna con iconos -->
+                              <div class="card-header bg-light border-bottom-0 py-2">
+                                <div class="d-flex justify-content-between align-items-center">
+                                  <div class="btn-group" role="group">
+                                    <button type="button" id="goBuscarDN" aria-label="goBuscarDN" class="btn btn-info btn-sm shadow-sm px-3" data-toggle="tooltip" data-placement="top" title="Buscar asignaciones">
+                                      <i class="fal fa-search fa-fw"></i> Buscar
+                                    </button>
+                                    <button type="button" id="goGuardarDN" aria-label="goGuardarDN" class="btn btn-primary btn-sm shadow-sm px-3 ms-2" data-toggle="tooltip" data-placement="top" title="Guardar nueva asignación">
+                                      <i class="fal fa-save fa-fw"></i> Guardar
+                                    </button>                                 
+                                  </div>
+                                </div>
+                              </div>
+
+                              <!-- Formulario de Docentes y Niveles (IDs y nombres intactos) -->
+                              <form class="form p-3" id="FormDN" name="FormDN">
+                                <div class="row">
+                                  <!-- Año Lectivo -->
+                                  <div class="col-md-4 col-lg-4 col-12">
+                                    <div class="form-group">
+                                      <label for="lstAnnLectivoDN" class="fw-bold text-secondary"><i class="fal fa-calendar-alt"></i> Año Lectivo</label>
+                                      <select class="form-control shadow-sm" id="lstAnnLectivoDN" name="lstAnnLectivoDN" aria-label="lstAnnlectivoDN"></select>
+                                    </div>
+                                  </div>
+                                  <!-- Nivel / Modalidad -->
+                                  <div class="col-md-4 col-lg-4 col-12">
+                                    <div class="form-group">
+                                      <label for="lstModalidadDN" class="fw-bold text-secondary"><i class="fal fa-layer-group"></i> Nivel</label>
+                                      <select class="form-control shadow-sm" id="lstModalidadDN" name="lstModalidadDN" aria-label="lstModalidadDN"></select>
+                                    </div>
+                                  </div>
+                                  <!-- Docente -->
+                                  <div class="col-md-4 col-lg-4 col-12">
+                                    <div class="form-group">
+                                      <label for="lstDocenteNivel" class="fw-bold text-secondary"><i class="fal fa-user-tie"></i> Docente</label>
+                                      <select class="form-control shadow-sm" id="lstDocenteNivel" name="lstDocenteNivel" aria-label="lstDocenteNivel"></select>
+                                    </div>
+                                  </div>
+                                  <!-- Turno -->
+                                  <div class="col-md-4 col-lg-4 col-12 mt-2">
+                                    <div class="form-group">
+                                      <label for="lstTurnoDN" class="fw-bold text-secondary"><i class="fal fa-clock"></i> Turno</label>
+                                      <select class="form-control shadow-sm" id="lstTurnoDN" name="lstTurnoDN" aria-label="lstTurnoDN"></select>
+                                    </div>
+                                  </div>
+                                </div>
+                              </form>
+
+                              <!-- Tabla de resultados -->
+                              <div class="card-body pt-0">
+                                <div class="bg-cyan text-white p-2 rounded mb-3 text-center fw-bold shadow-sm">
+                                  <i class="fal fa-sitemap"></i> Asignación Servicio Educativo (Docente / Nivel) según Año Lectivo
+                                </div>
+                                <div class="table-responsive">
+                                      <table id="listadoContenidoDN" class="table table-striped table-bordered table-hover table-condensed align-middle">
+                                        <thead class="table-dark text-center">
+                                          <tr>
+                                            <th style="width: 40px;">
+                                              <input type="checkbox" name="checkBoxAllDN" id="checkBoxAllDN" data-toggle="tooltip" title="Marcar/Desmarcar Todo">
+                                            </th>
+                                            <th style="width: 50px;">#</th>
+                                            <th style="width: 80px;">id</th>
+                                            <th>Modalidad</th>
+                                            <th>Docente</th>
+                                            <th>Turno</th>
+                                            <th style="width: 80px;">Acciones</th>
+                                          </tr>
+                                        </thead>
+                                          <tbody id="listaContenidoDN"></tbody>                            
+                                        <tfoot>
+                                        </tfoot>
+                                    </table>
+                                </div>
+                              </div> 
+                          </div> <!-- NAV TAB docentes-niveles FIN* -->
+
+                 <!-- ========================================== -->
+<!-- 5. TAB: ASIGNATURAS / NIVELES              -->
+<!-- ========================================== -->
+<!-- NAV TAB ASIGNATURAS / NIVELES *INICIO* -->
+                          <div class="tab-pane fade" id="pills-asignaturas-niveles" role="tabpanel" aria-labelledby="pills-asignaturas-niveles-tab">
+                              
+                              <!-- Botonera moderna con iconos -->
+                              <div class="card-header bg-light border-bottom-0 py-2">
+                                <div class="d-flex justify-content-between align-items-center">
+                                  <div class="btn-group" role="group">
+                                    <button type="button" id="goBuscarAAG" aria-label="goBuscarAAG" class="btn btn-info btn-sm shadow-sm px-3" data-toggle="tooltip" data-placement="top" title="Buscar asignaciones">
+                                      <i class="fal fa-search fa-fw"></i> Buscar
+                                    </button>
+                                    <button type="button" id="goGuardarAAG" aria-label="goGuardarAAG" class="btn btn-primary btn-sm shadow-sm px-3 ms-2" data-toggle="tooltip" data-placement="top" title="Guardar nueva asignación">
+                                      <i class="fal fa-save fa-fw"></i> Guardar
+                                    </button>                                 
+                                  </div>
+                                </div>
+                              </div>
+
+                              <!-- Alerta interna de validación (Mantiene IDs originales) -->
+                              <div class="alert alert-danger p-2 m-3 shadow-sm" role="alert" id="AlertAAG" style="display: none;">
+                                <i class="fal fa-exclamation-triangle"></i> <span id="TextoAlertAAG"></span>
+                              </div>
+
+                              <!-- Formulario de Asignaturas y Niveles (IDs y nombres intactos) -->
+                              <form class="form p-3" id="FormAAG" name="FormAAG">
+                                <div class="row">
+                                  <!-- Año Lectivo -->
+                                  <div class="col-md-3 col-lg-3 col-12">
+                                    <div class="form-group">
+                                      <label for="lstAnnLectivoAAG" class="fw-bold text-secondary"><i class="fal fa-calendar-alt"></i> Año Lectivo</label>
+                                      <select class="form-control shadow-sm" id="lstAnnLectivoAAG" name="lstAnnLectivoAAG"></select>
+                                    </div>
+                                  </div>
+                                  <!-- Nivel / Modalidad -->
+                                  <div class="col-md-3 col-lg-3 col-12">
+                                    <div class="form-group">
+                                      <label for="lstModalidadAAG" class="fw-bold text-secondary"><i class="fal fa-layer-group"></i> Nivel</label>
+                                      <select class="form-control shadow-sm" id="lstModalidadAAG" name="lstModalidadAAG"></select>
+                                    </div>
+                                  </div>
+                                  <!-- Grado -->
+                                  <div class="col-md-3 col-lg-3 col-12">
+                                    <div class="form-group">
+                                      <label for="lstGradoAAG" class="fw-bold text-secondary"><i class="fal fa-school"></i> Grado</label>
+                                      <select class="form-control shadow-sm" id="lstGradoAAG" name="lstGradoAAG"></select>
+                                    </div>
+                                  </div>
+                                  <!-- Asignatura -->
+                                  <div class="col-md-3 col-lg-3 col-12">
+                                    <div class="form-group">
+                                      <label for="lstAAG" class="fw-bold text-secondary"><i class="fal fa-book"></i> Asignatura</label>
+                                      <select class="form-control shadow-sm" id="lstAAG" name="lstAAG"></select>
+                                    </div>
+                                  </div>
+                                  
+                                  <!-- Checkbox Opcional: Todas las Asignaturas -->
+                                  <div class="col-12 mt-3">
+                                    <div class="form-check">
+                                      <input type="checkbox" class="form-check-input" id="TodasLasAsignaturas" name="TodasLasAsignaturas" value="yes">
+                                      <label class="form-check-label fw-bold text-dark" for="TodasLasAsignaturas">
+                                        <i class="fal fa-check-square"></i> Asignar todas las asignaturas correspondientes al plan de estudio de este grado
+                                      </label>
+                                    </div>
+                                  </div>
+                                </div>
+                              </form>
+
+                              <!-- Tabla de resultados -->
+                              <div class="card-body pt-0">
+                                <div class="bg-cyan text-white p-2 rounded mb-3 text-center fw-bold shadow-sm">
+                                  <i class="fal fa-sitemap"></i> Catálogo de Asignaturas Asignadas por Nivel y Grado
+                                </div>
+                                <div class="table-responsive">
+                                      <table id="listadoContenidoAAG" class="table table-striped table-bordered table-hover table-condensed align-middle">
+                                        <thead class="table-dark text-center">
+                                          <tr>
+                                            <th style="width: 40px;">
+                                              <input type="checkbox" name="checkBoxAllAAG" id="checkBoxAllAAG" data-toggle="tooltip" title="Marcar/Desmarcar Todo">
+                                            </th>
+                                            <th style="width: 50px;">#</th>
+                                            <th style="width: 80px;">id</th>
+                                            <th>Código</th>
+                                            <th>Área / Dimensión / Asignatura</th>
+                                            <th>Asignatura</th>
+                                            <th style="width: 90px;">Orden</th>
+                                            <th style="width: 90px;">Orden SIGES</th>
+                                            <th style="width: 80px;">Acciones</th>
+                                          </tr>
+                                        </thead>
+                                          <tbody id="listaContenidoAAG"></tbody>                            
+                                        <tfoot>
+                                        </tfoot>
+                                    </table>
+                                </div>
+                              </div> 
+                          </div> <!-- NAV TAB asignaturas-niveles FIN* -->
 
                 </div> <!-- /.tab-content -->
               </div> <!-- /.card-body -->

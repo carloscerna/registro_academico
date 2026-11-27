@@ -6,7 +6,6 @@ var Id_Editar_Eliminar = 0;
 var Accion_Editar_Eliminar = "noAccion";
 var codigo_annlectivo = "";
 var codigo_modalidad = "";
-var msjEtiqueta = "";
 
 // INICIO DE LA FUNCIÓN PRINCIPAL
 $(function () {
@@ -19,34 +18,74 @@ $(function () {
     // ---------------------------------------------------------------------
     var miselectAnn = $("#lstAnnLectivoSeGST");
     var miselectMod = $("#lstModalidadSeGST");
+    var miselectSe = $("#lstSeGST");
+    var miselectGrado = $("#lstGradoSeGST");
+    var miselectSeccion = $("#lstSeccionSeGST");
+    var miselectTurno = $("#lstTurnoSeGST");
 
     // Cargar Año Lectivo al iniciar
     if (miselectAnn.length) {
         cargarOpciones(miselectAnn, "includes/cargar-ann-lectivo.php");
     }
 
-    // Cuando cambia Año Lectivo -> Cargar Modalidades asociadas
+    // Cuando cambia Año Lectivo -> Cargar Modalidades asociadas y limpiar dependientes
     miselectAnn.on('change', function () {
         $("#AlertSeGST").hide();
         let idAnnLectivo = $(this).val();
         
+        // Limpiar selects dependientes
+        miselectMod.empty().append('<option value="00">Seleccionar...</option>');
+        miselectSe.empty().append('<option value="00">Seleccionar...</option>');
+        miselectGrado.empty().append('<option value="00">Seleccionar...</option>');
+        miselectSeccion.empty().append('<option value="00">Seleccionar...</option>');
+        miselectTurno.empty().append('<option value="00">Seleccionar...</option>');
+        $('#listaContenidoSeGST').empty();
+
         if (idAnnLectivo !== "00" && idAnnLectivo !== "") {
-            cargarOpcionesDependiente(miselectMod, "includes/cargar-bachillerato.php", { annlectivo: idAnnLectivo });
-        } else {
-            miselectMod.empty().append('<option value="00">Seleccionar...</option>');
-            $('#listaContenidoSeGST').empty();
+            cargarOpcionesDependiente(miselectMod, "includes/cargar-bachillerato.php", { annlectivo: idAnnLectivo});
         }
     });
 
-    // Cuando cambia Modalidad -> Resetear o Limpiar
+    // Cuando cambia Modalidad -> Cargar Servicios Educativos, Grados, Secciones y Turnos
+// Cuando cambia Modalidad -> Cargar Servicios Educativos, Grados, Secciones y Turnos mediante JSON personalizado
     miselectMod.on('change', function () {
         $("#AlertSeGST").hide();
-        if ($(this).val() === "00") {
-            $('#listaContenidoSeGST').empty();
-            $("#lstSeGST, #lstGradoSeGST, #lstSeccionSeGST, #lstTurnoSeGST").empty();
+        let idModalidad = $(this).val();
+        
+        miselectSe.empty().append('<option value="00">Seleccionar...</option>');
+        miselectGrado.empty().append('<option value="00">Seleccionar...</option>');
+        miselectSeccion.empty().append('<option value="00">Seleccionar...</option>');
+        miselectTurno.empty().append('<option value="00">Seleccionar...</option>');
+        $('#listaContenidoSeGST').empty();
+
+        if (idModalidad !== "00" && idModalidad !== "") {
+            
+            // Función auxiliar interna para poblar los selectores usando 'codigo' y 'descripcion'
+            function poblarSelect(selector, url, datosExtra = {}) {
+                selector.html('<option value="">Cargando...</option>');
+                $.post(url, datosExtra, function (data) {
+                    selector.empty().append('<option value="00">Seleccionar...</option>');
+                    if (data && data.length > 0) {
+                        for (var i = 0; i < data.length; i++) {
+                            // Usamos explícitamente item.codigo e item.descripcion
+                            selector.append('<option value="' + data[i].codigo + '">' + data[i].descripcion + '</option>');
+                        }
+                    }
+                }, "json").fail(function() {
+                    selector.empty().append('<option value="00">Error al cargar</option>');
+                });
+            }
+
+            // Cargar Servicio Educativo
+            poblarSelect(miselectSe, "includes/cargar-servicio-educativo.php", { modalidad: idModalidad });
+            // Cargar Grados
+            poblarSelect(miselectGrado, "includes/cargar-grado.php", { modalidad: idModalidad });
+            // Cargar Secciones
+            poblarSelect(miselectSeccion, "includes/cargar-seccion.php", { modalidad: idModalidad });
+            // Cargar Turnos
+            poblarSelect(miselectTurno, "includes/cargar-turno.php", { modalidad: idModalidad });
         }
     });
-
     // ---------------------------------------------------------------------
     // 2. NAVEGACIÓN Y LIMPIEZA DE MODAL
     // ---------------------------------------------------------------------
@@ -55,7 +94,8 @@ $(function () {
             $('#listaContenidoSeGST').empty();
             $("#AlertSeGST").hide();
             $("#lstAnnLectivoSeGST").val('00');
-            $("#lstModalidadSeGST").val('00');
+            $("#lstModalidadSeGST").empty().append('<option value="00">Seleccionar...</option>');
+            $("#lstSeGST, #lstGradoSeGST, #lstSeccionSeGST, #lstTurnoSeGST").empty().append('<option value="00">Seleccionar...</option>');
         }
     });
 
@@ -81,38 +121,30 @@ $(function () {
             $('#accion_gst').val('EditarSeGST');
             accion = 'EditarGST';
 
-            // Obtener el ID del registro desde la fila (TD eq:2)
             var id_ = $(this).closest('tr').children('td:eq(2)').text().trim();
 
             $.post("php_libs/soporte/Mantenimiento/Organizacion Asignacion/phpAjaxOrganizacionAsignacion.php", 
                 { id_: id_, accion: accion },
                 function (data) {
                     if (data && data.length > 0) {
-                        // Extraer texto y valor seleccionados actualmente en los filtros principales
                         var texto_annlectivo_gst = $("#lstAnnLectivoSeGST option:selected").text();
                         var texto_modalidad_gst = $("#lstModalidadSeGST option:selected").text();
 
-                        // MOSTRAR DATOS EN LOS CAMPOS DEL MODAL
-                        // (Si usaste el HTML optimizado con <input readonly id="infoAnnLectivo">)
                         if ($('#infoAnnLectivo').length) {
                             $('#infoAnnLectivo').val(texto_annlectivo_gst);
                             $('#infoModalidad').val(texto_modalidad_gst);
                         } else {
-                            // Si mantuviste los <span> originales
                             $("#TextoAnnLectivoSeGST").text("Año lectivo: " + texto_annlectivo_gst);
                             $("#TextoModalidadesSeGST").text("Modalidad: " + texto_modalidad_gst);
                         }
 
-                        // Cargar selects internos del Modal con el valor preseleccionado
                         listar_CodigoSeGST(data[0].codigo_se);
                         listar_CodigoTurnoGST(data[0].codigo_turno);
 
-                        // Configurar encabezado del Modal
                         $("label[for=LblTituloSeGST]").text("Grado/Sección/Turno | Actualizar");
                         accion = "ActualizarSeGST";
                         accion_gst = "ActualizarGST";
 
-                        // Abrir Modal
                         $('#VentanaSeGST').modal("show");
                     } else {
                         toastr["error"]("No se encontraron los datos del registro.", "Sistema");
@@ -148,7 +180,6 @@ $(function () {
                         success: function (response) {
                             if (response.respuesta === true) {
                                 toastr["success"]("Registro eliminado correctamente", "Sistema");
-                                // Recargar Tabla
                                 ejecutarBusquedaTabla();
                             } else {
                                 toastr["error"]("No se pudo eliminar el registro", "Sistema");
@@ -161,7 +192,7 @@ $(function () {
     });
 
     // ---------------------------------------------------------------------
-    // 4. BÚSQUEDA Y GUARDADO
+    // 4. BÚSQUEDA Y GUARDADO (NUEVO REGISTRO)
     // ---------------------------------------------------------------------
     $('#goBuscarSeGST').on('click', function () {
         codigo_annlectivo = $("#lstAnnLectivoSeGST").val();
@@ -196,6 +227,65 @@ $(function () {
             }, "json"
         );
     }
+
+    // Botón Guardar Nuevo Registro (#goGuardarSeGST)
+    $('#goGuardarSeGST').on('click', function () {
+        codigo_annlectivo = $("#lstAnnLectivoSeGST").val();
+        codigo_modalidad = $("#lstModalidadSeGST").val();
+        var servicio = $("#lstSeGST").val();
+        var grado = $("#lstGradoSeGST").val();
+        var seccion = $("#lstSeccionSeGST").val();
+        var turno = $("#lstTurnoSeGST").val();
+
+        if (codigo_annlectivo === "00" || !codigo_annlectivo) {
+            $("#AlertSeGST").show().find("#TextoAlertSeGST").text("Debe seleccionar un Año Lectivo.");
+            return;
+        }
+        if (codigo_modalidad === "00" || !codigo_modalidad) {
+            $("#AlertSeGST").show().find("#TextoAlertSeGST").text("Debe seleccionar una Modalidad.");
+            return;
+        }
+        if (servicio === "00" || !servicio) {
+            $("#AlertSeGST").show().find("#TextoAlertSeGST").text("Debe seleccionar un Servicio Educativo.");
+            return;
+        }
+        if (grado === "00" || !grado) {
+            $("#AlertSeGST").show().find("#TextoAlertSeGST").text("Debe seleccionar un Grado.");
+            return;
+        }
+        if (seccion === "00" || !seccion) {
+            $("#AlertSeGST").show().find("#TextoAlertSeGST").text("Debe seleccionar una Sección.");
+            return;
+        }
+        if (turno === "00" || !turno) {
+            $("#AlertSeGST").show().find("#TextoAlertSeGST").text("Debe seleccionar un Turno.");
+            return;
+        }
+
+        $("#AlertSeGST").hide();
+        accion = 'GuardarSeGST';
+
+        var str = $('#FormSeGST').serialize();
+
+        $.ajax({
+            cache: false,
+            type: "POST",
+            dataType: "json",
+            url: "php_libs/soporte/Mantenimiento/Organizacion Asignacion/phpAjaxOrganizacionAsignacion.php",
+            data: str + "&accion=" + accion + "&id=" + Math.random(),
+            success: function (response) {
+                if (response.respuesta === false) {
+                    toastr["error"](response.mensaje || "El registro ya existe o no se pudo guardar.", "Sistema");
+                } else {
+                    toastr["success"]("Registro guardado con éxito", "Sistema");
+                    ejecutarBusquedaTabla(); // Refrescar la tabla automáticamente
+                }
+            },
+            error: function () {
+                toastr["error"]("Ocurrió un error al procesar la solicitud en el servidor.", "Sistema");
+            }
+        });
+    });
 
     // Botón Actualizar dentro del Modal
     $('#goActualizarSeGST').on('click', function () {
@@ -248,7 +338,7 @@ $(function () {
                     } else {
                         toastr["success"](response.mensaje || "Registro actualizado con éxito", "Sistema");
                         $('#VentanaSeGST').modal("hide");
-                        ejecutarBusquedaTabla(); // Refrescar la tabla automáticamente
+                        ejecutarBusquedaTabla();
                     }
                 },
                 error: function () {

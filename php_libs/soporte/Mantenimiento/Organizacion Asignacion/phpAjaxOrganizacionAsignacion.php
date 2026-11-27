@@ -258,10 +258,12 @@ if ($errorDbConexion == false) {
                 }
                 break;
 
-            case 'GuardarModalidad':
+          case 'GuardarModalidad':
                 $codigo_annlectivo = $_POST['codigo_annlectivo'] ?? '';
                 $codigo_modalidad = $_POST['codigo_modalidad'] ?? '';
-                $codigo_se = $_REQUEST['lstModalidadServicioEducativo'] ?? '';
+                
+                // Actualizado para capturar el nuevo nombre homogéneo del formulario
+                $codigo_se = $_REQUEST['lstServicioEducativoNivel'] ?? $_REQUEST['lstModalidadServicioEducativo'] ?? '';
 
                 $query = "SELECT * FROM organizar_ann_lectivo_ciclos 
                           WHERE codigo_ann_lectivo = :annlectivo AND codigo_bachillerato = :modalidad AND codigo_servicio_educativo = :se";
